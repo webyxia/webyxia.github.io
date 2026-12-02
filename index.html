@@ -1,14 +1,601 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Webyxia Official Website</title>
-    </head>
-    <body>
-        <h1>Hello world</h1>
-        <h2>This website will be available soon!</h2>
-        <p>Currently in the works!</p>
-        <p>Test change 1</p>
-    </body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Webyxia Technologies | Independent Software Development</title>
+    <meta name="description" content="Webyxia Technologies is a Philippines-based independent software development initiative focused on building, managing, and continuously improving digital products, web applications, and SaaS solutions." />
+    <meta name="keywords" content="Webyxia Technologies, independent software development, software products, SaaS development, web applications, web-based systems, digital solutions, Philippines software development" />
+    <meta name="author" content="Webyxia Technologies" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://webyxia.github.io" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://webyxia.github.io" />
+    <meta property="og:site_name" content="Webyxia Technologies" />
+    <meta property="og:title" content="Webyxia Technologies | Building Digital Products" />
+    <meta property="og:description" content="An independent software development initiative from the Philippines, creating and managing digital products, web applications, and SaaS solutions designed to address real-world needs." />
+    <meta property="og:image" content="https://webyxia.github.io/images/cover-photo.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Webyxia Technologies - Independent Software Development and Digital Products" />
+    <meta property="og:locale" content="en_PH" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Webyxia Technologies | Building Digital Products" />
+    <meta name="twitter:description" content="Creating, managing, and continuously improving independent software products, web applications, and SaaS solutions from the Philippines." />
+    <meta name="twitter:image" content="https://webyxia.github.io/images/cover-photo.jpg" />
+
+    <link rel="icon" type="image/png" href="icons/logo.png" />
+
+    <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Webyxia Technologies",
+    "url": "https://webyxia.github.io",
+    "image": "https://webyxia.github.io/images/cover-photo.jpg",
+    "description": "Webyxia Technologies is a Philippines-based independent software development initiative focused on conceptualizing, developing, managing, and continuously improving its own digital products, including websites, web applications, and Software as a Service (SaaS) solutions.",
+    "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "PH"
+    },
+    "knowsAbout": [
+        "Software Product Development",
+        "Web Development",
+        "Web Applications",
+        "Software as a Service (SaaS)",
+        "Digital Product Management",
+        "Web-Based Systems",
+        "Software Engineering",
+        "Digital Solutions"
+        ]
+    }
+    </script>
+
+    <!-- Fonts: Newsreader (serif, echoes the logo lettering) + Public Sans (body). Fallbacks keep the page usable offline. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+    <script src="assets/tailwind-3.4.17.js"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              // Taken from the Webyxia logo and cover photo
+              navy: { 950: "#050d22", 900: "#0a1a3f", 800: "#102650", 700: "#1a3366" },
+              ivory: "#f1efe9",
+              paper: "#eef2f7",
+              steel: "#8ea0bf",
+              circuit: "#3fb6c4",
+              "circuit-deep": "#0e7384"
+            },
+            fontFamily: {
+              display: ["Newsreader", "Georgia", "Times New Roman", "serif"],
+              sans: ["Public Sans", "system-ui", "-apple-system", "Segoe UI", "sans-serif"]
+            }
+          }
+        }
+      };
+    </script>
+
+    <style>
+      html { scroll-padding-top: 72px; }
+      body { font-family: "Public Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+
+      :focus-visible { outline: 2px solid #3fb6c4; outline-offset: 3px; }
+
+      /* Every paragraph is justified; auto-hyphenation (html lang="en") keeps word gaps even on narrow screens. */
+      p {
+        text-align: justify;
+        text-justify: inter-word;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+        overflow-wrap: break-word;
+      }
+
+      /* One orchestrated moment: the hero headline lines rise into place on load. */
+      .rise { display: block; overflow: hidden; }
+      .rise > span {
+        display: block;
+        transform: translateY(105%);
+        animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+        animation-delay: calc(var(--i, 0) * 0.14s + 0.1s);
+      }
+      .hero-fade { opacity: 0; animation: fade 1s ease forwards; animation-delay: 0.7s; }
+      @keyframes rise { to { transform: translateY(0); } }
+      @keyframes fade { to { opacity: 1; } }
+
+      @media (prefers-reduced-motion: reduce) {
+        .rise > span { animation: none; transform: none; }
+        .hero-fade { animation: none; opacity: 1; }
+        html { scroll-behavior: auto; }
+      }
+
+      /* Timeline rail */
+      .timeline-item::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.55rem;
+        width: 0.75rem;
+        height: 0.75rem;
+        border-radius: 9999px;
+        background: #0a1a3f;
+        border: 2px solid #3fb6c4;
+        transform: translateX(-50%);
+      }
+    </style>
+  </head>
+
+  <body class="bg-navy-900 text-ivory antialiased">
+
+    <!--=========================================================================================================================-->
+    <!-- Constants (edit content here) -->
+    <!--=========================================================================================================================-->
+    <script>
+      const COMPANY_NAME = "Webyxia Technologies";
+      const COMPANY_LOGO = "icons/logo.png";
+
+      const NAVBAR_BUTTONS = [
+        { label: "Home", destinationId: "hero" },
+        { label: "About", destinationId: "about" },
+        { label: "History", destinationId: "history" },
+        { label: "Services", destinationId: "services" },
+        { label: "Products", destinationId: "products" },
+        { label: "Contact", destinationId: "contact" }
+      ];
+
+      const HERO_DATA = {
+        headlineLines: ["We build our", "own software."],
+        subHeader: "Webyxia Technologies is an independent software initiative from the Philippines. We create, run, and keep improving our own websites, web applications, and SaaS products.",
+        imagePath: "images/cover-photo.jpg",
+        imageAlt: "Webyxia Technologies logo over a dark blue circuit-board background"
+      };
+
+      // Same text as the GitHub README.md
+      const ABOUT_PARAGRAPHS = [
+        "We are a Philippines-based independent software development initiative that began as a one-person operation and is currently working toward building a small team of developers. Our focus is on conceptualizing, developing, and managing our own digital products, including websites, web applications, and web-based systems commonly known as Software as a Service (SaaS).",
+        "Rather than operating as a freelance development service or accepting outsourced web development projects, we focus on building and offering our own products directly to clients. Our goal is to create, maintain, and continuously improve digital solutions that address real-world needs while growing our portfolio of software products."
+      ];
+
+      // Shown in the order written. "date" is free text.
+      const HISTORY = [
+        { date: "December 2, 2026", description: "The company was founded by one person." },
+        { date: "December 2, 2026", description: "Webyxia's official website went live." },
+      ];
+
+      const SERVICES_DESCRIPTION = "Webyxia only makes independent software, and we provide it directly to our clients. We are not a freelance agency and we do not take outsourced web development projects. Every website, web application, and SaaS product we offer is designed, built, and maintained by us, then improved over time so it keeps solving the real problems it was made for.";
+
+      // status: "live" or "development".
+      // image: optional, a path like "products/your-product.png" or ".jpg" (4:3 works best, about 800x600).
+      //        If the file is missing, a logo placeholder is shown instead.
+      // link: optional; without it the product shows no Visit link.
+      // The first entry is this website. The other two are placeholders, replace them with your real products.
+      const PRODUCTS = [
+        // {
+        //   title: "Webyxia Official Website",
+        //   description: "The company website you are on right now: who we are, what we make, and how to reach us.",
+        //   image: "products/sample.jpg",
+        //   status: "live",
+        //   link: "https://webyxia.github.io",
+        //   tags: ["HTML", "Tailwind CSS", "JavaScript"]
+        // },
+      ];
+
+      const CONTACT_EMAIL = "webyxia@gmail.com";
+
+      // Mock data, replace with real links when ready
+      const FOOTER_SECTIONS = {
+        Company: [
+          { label: "About", slideTo: "about" },
+          { label: "History", slideTo: "history" },
+          { label: "Services", slideTo: "services" },
+          { label: "Contact", slideTo: "contact" }
+        ],
+        Location: [
+          { label: "Philippines" },
+        ]
+      };
+    </script>
+
+    <!--=========================================================================================================================-->
+    <!-- Navbar -->
+    <!--=========================================================================================================================-->
+    <nav class="fixed top-0 left-0 w-full z-30 px-4 md:px-8 lg:px-20 h-16 flex justify-between items-center bg-navy-900/90 backdrop-blur-md border-b border-white/10" aria-label="Main">
+      <a href="#hero" id="navbar-brand" class="flex items-center gap-3 rounded-sm" aria-label="Webyxia Technologies, home">
+        <img id="navbar-logo" alt="" class="w-8 h-8 rounded-sm" width="32" height="32" />
+        <span id="navbar-title" class="font-display text-xl font-medium tracking-tight"></span>
+      </a>
+
+      <div id="desktop-menu" class="hidden lg:flex gap-8"></div>
+
+      <button id="hamburger" type="button" class="lg:hidden p-2 -mr-2 text-ivory/80 hover:text-ivory cursor-pointer" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M3 12h18M3 18h18" />
+        </svg>
+      </button>
+    </nav>
+
+    <div id="backdrop" class="fixed inset-0 bg-navy-950/60 backdrop-blur-sm z-40 lg:hidden opacity-0 invisible pointer-events-none transition-all duration-300"></div>
+
+    <div id="mobile-drawer" class="fixed top-0 right-0 h-full w-72 max-w-[85vw] z-50 lg:hidden bg-navy-950 border-l border-white/10 transform translate-x-full transition-transform duration-300 invisible" aria-hidden="true">
+      <div class="flex justify-between items-center px-6 h-16 border-b border-white/10">
+        <span class="font-display text-lg">Menu</span>
+        <button id="close-drawer" type="button" class="p-2 -mr-2 text-ivory/70 hover:text-ivory cursor-pointer" aria-label="Close menu">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+      <div id="mobile-menu" class="flex flex-col mt-2"></div>
+    </div>
+
+    <main>
+
+      <!--=======================================================================================================================-->
+      <!-- Hero (Home) -->
+      <!--=======================================================================================================================-->
+      <section id="hero" class="relative bg-navy-900 pt-32 pb-20 lg:pt-40 lg:pb-28 px-6 md:px-12 lg:px-20 overflow-hidden">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-14 items-center">
+          <div class="lg:col-span-6">
+            <h1 id="hero-header" class="font-display font-medium tracking-tight leading-[1.02] text-5xl sm:text-6xl lg:text-7xl xl:text-[5.5rem]"></h1>
+            <p id="hero-subheader" class="hero-fade mt-8 text-lg text-ivory/75 leading-relaxed max-w-xl"></p>
+            <div class="hero-fade mt-10 flex flex-wrap gap-4">
+              <button type="button" data-slide-to="about" class="px-6 py-3 bg-ivory text-navy-900 font-medium rounded-sm cursor-pointer hover:bg-white transition-colors">Read about us</button>
+              <button type="button" data-slide-to="contact" class="px-6 py-3 border border-ivory/40 text-ivory font-medium rounded-sm cursor-pointer hover:border-ivory hover:bg-white/5 transition-colors">Contact us</button>
+            </div>
+          </div>
+
+          <div class="hero-fade lg:col-span-6 relative">
+            <div class="absolute -bottom-4 -right-4 w-full h-full border border-circuit/50 rounded-sm" aria-hidden="true"></div>
+            <img id="hero-image" class="relative w-full aspect-[16/9] object-cover rounded-sm border border-white/10" width="1376" height="768" />
+          </div>
+        </div>
+      </section>
+
+      <!--=======================================================================================================================-->
+      <!-- About -->
+      <!--=======================================================================================================================-->
+      <section id="about" class="bg-paper text-navy-900 py-24 lg:py-32 px-6 md:px-12 lg:px-20">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-16">
+          <h2 class="lg:col-span-4 font-display font-medium tracking-tight text-4xl md:text-5xl leading-tight">About Webyxia</h2>
+          <div id="about-description" class="lg:col-span-8 space-y-6 font-display text-xl md:text-[1.4rem] leading-[1.65] text-navy-800 max-w-3xl"></div>
+        </div>
+      </section>
+
+      <!--=======================================================================================================================-->
+      <!-- History -->
+      <!--=======================================================================================================================-->
+      <section id="history" class="bg-navy-900 py-24 lg:py-32 px-6 md:px-12 lg:px-20">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-16">
+          <h2 class="lg:col-span-4 font-display font-medium tracking-tight text-4xl md:text-5xl leading-tight">Our history</h2>
+          <ol id="history-timeline" class="lg:col-span-8 relative ml-1.5 border-l border-circuit/40 space-y-12 max-w-3xl"></ol>
+        </div>
+      </section>
+
+      <!--=======================================================================================================================-->
+      <!-- Services -->
+      <!--=======================================================================================================================-->
+      <section id="services" class="bg-paper text-navy-900 py-24 lg:py-32 px-6 md:px-12 lg:px-20">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-16">
+          <h2 class="lg:col-span-4 font-display font-medium tracking-tight text-4xl md:text-5xl leading-tight">Services</h2>
+          <p id="services-description" class="lg:col-span-8 font-display text-2xl md:text-3xl leading-[1.45] text-navy-900 max-w-3xl"></p>
+        </div>
+      </section>
+
+      <!--=======================================================================================================================-->
+      <!-- Products -->
+      <!--=======================================================================================================================-->
+      <section id="products" class="bg-navy-900 py-24 lg:py-32 px-6 md:px-12 lg:px-20">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-16">
+          <h2 class="lg:col-span-4 font-display font-medium tracking-tight text-4xl md:text-5xl leading-tight">Products</h2>
+          <ul id="products-list" class="lg:col-span-8 max-w-3xl border-t border-white/15"></ul>
+        </div>
+      </section>
+
+      <!--=======================================================================================================================-->
+      <!-- Contact -->
+      <!--=======================================================================================================================-->
+      <section id="contact" class="bg-paper text-navy-900 py-24 lg:py-32 px-6 md:px-12 lg:px-20">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-16">
+          <h2 class="lg:col-span-4 font-display font-medium tracking-tight text-4xl md:text-5xl leading-tight">Contact</h2>
+          <div class="lg:col-span-8 max-w-3xl">
+            <p class="text-lg text-navy-800 leading-relaxed">Want to know more about our products or work with us? Send us an email and we will reply as soon as we can.</p>
+            <a id="contact-email" class="mt-8 inline-block font-display text-3xl sm:text-4xl md:text-5xl tracking-tight break-all underline decoration-circuit-deep decoration-2 underline-offset-8 hover:text-navy-700 transition-colors"></a>
+            <div class="mt-8 flex items-center gap-4">
+              <button id="copy-email" type="button" class="px-5 py-2.5 border border-navy-900/40 rounded-sm text-sm font-medium cursor-pointer hover:border-navy-900 hover:bg-navy-900/5 transition-colors">Copy email address</button>
+              <span id="copy-status" class="text-sm text-circuit-deep" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!--=========================================================================================================================-->
+    <!-- Footer -->
+    <!--=========================================================================================================================-->
+    <footer class="bg-navy-950 text-ivory px-6 md:px-12 lg:px-20 pt-16 pb-10 border-t border-white/10">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid lg:grid-cols-12 gap-12">
+          <div class="lg:col-span-4">
+            <div class="flex items-center gap-3">
+              <img id="footer-logo" alt="" class="w-10 h-10 rounded-sm" width="40" height="40" />
+              <span id="footer-title" class="font-display text-2xl tracking-tight"></span>
+            </div>
+            <p class="mt-4 text-sm text-ivory/60 leading-relaxed max-w-xs">Independent software, built and maintained in the Philippines.</p>
+          </div>
+          <div id="footer-sections" class="lg:col-span-8 grid grid-cols-2 md:grid-cols-4 gap-10"></div>
+        </div>
+        <div class="mt-14 pt-6 border-t border-white/10">
+          <p id="copyright" class="text-sm text-ivory/50"></p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      //---------------------------------
+      // ELEMENTS
+      //---------------------------------
+      const desktopMenu = document.getElementById("desktop-menu");
+      const mobileMenu = document.getElementById("mobile-menu");
+      const hamburger = document.getElementById("hamburger");
+      const closeButton = document.getElementById("close-drawer");
+      const backdrop = document.getElementById("backdrop");
+      const drawer = document.getElementById("mobile-drawer");
+
+      //---------------------------------
+      // NAVIGATION
+      //---------------------------------
+      function slideTo(id, offset = 64) {
+        const element = document.getElementById(id);
+        if (!element) {
+          console.warn(`Element with id "${id}" not found.`);
+          return;
+        }
+        const y = element.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo({ top: y, behavior: "smooth" });
+      }
+
+      function goTo(id) {
+        history.pushState(null, "", `#${id}`);
+        slideTo(id);
+      }
+
+      function renderNavbarButtons(container, isMobile = false) {
+        NAVBAR_BUTTONS.forEach(({ label, destinationId }) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.textContent = label;
+          button.dataset.nav = destinationId;
+          button.className = isMobile
+            ? "cursor-pointer text-left px-6 py-4 text-ivory/75 hover:text-ivory hover:bg-white/5 border-l-2 border-transparent transition-colors"
+            : "cursor-pointer text-sm py-2 text-ivory/70 hover:text-ivory border-b-2 border-transparent transition-colors";
+          button.addEventListener("click", () => {
+            goTo(destinationId);
+            closeDrawer();
+          });
+          container.appendChild(button);
+        });
+      }
+
+      renderNavbarButtons(desktopMenu);
+      renderNavbarButtons(mobileMenu, true);
+
+      // Highlight the section currently in view
+      const navButtons = document.querySelectorAll("[data-nav]");
+      function setActive(id) {
+        navButtons.forEach((btn) => {
+          const active = btn.dataset.nav === id;
+          const inDrawer = mobileMenu.contains(btn);
+          btn.classList.toggle("text-ivory", active);
+          if (inDrawer) {
+            btn.classList.toggle("border-circuit", active);
+            btn.classList.toggle("border-transparent", !active);
+          } else {
+            btn.classList.toggle("border-circuit", active);
+            btn.classList.toggle("border-transparent", !active);
+          }
+          if (active) btn.setAttribute("aria-current", "true");
+          else btn.removeAttribute("aria-current");
+        });
+      }
+
+      const spy = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) setActive(entry.target.id);
+          });
+        },
+        { rootMargin: "-40% 0px -55% 0px" }
+      );
+      NAVBAR_BUTTONS.forEach(({ destinationId }) => {
+        const el = document.getElementById(destinationId);
+        if (el) spy.observe(el);
+      });
+
+      //---------------------------------
+      // MOBILE DRAWER
+      //---------------------------------
+      function openDrawer() {
+        drawer.classList.remove("translate-x-full", "invisible");
+        drawer.classList.add("translate-x-0");
+        drawer.setAttribute("aria-hidden", "false");
+        backdrop.classList.remove("opacity-0", "invisible", "pointer-events-none");
+        backdrop.classList.add("opacity-100", "visible");
+        hamburger.setAttribute("aria-expanded", "true");
+        closeButton.focus();
+      }
+
+      function closeDrawer() {
+        drawer.classList.remove("translate-x-0");
+        drawer.classList.add("translate-x-full");
+        drawer.setAttribute("aria-hidden", "true");
+        // Hide after the slide-out finishes so keyboard users can't tab into it
+        setTimeout(() => {
+          if (drawer.classList.contains("translate-x-full")) drawer.classList.add("invisible");
+        }, 300);
+        backdrop.classList.remove("opacity-100", "visible");
+        backdrop.classList.add("opacity-0", "invisible", "pointer-events-none");
+        hamburger.setAttribute("aria-expanded", "false");
+      }
+
+      hamburger.addEventListener("click", openDrawer);
+      closeButton.addEventListener("click", closeDrawer);
+      backdrop.addEventListener("click", closeDrawer);
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeDrawer();
+      });
+
+      window.addEventListener("resize", () => {
+        if (window.innerWidth >= 1024) closeDrawer();
+      });
+
+      window.addEventListener("popstate", () => {
+        const id = window.location.hash.slice(1);
+        if (id) slideTo(id);
+      });
+
+      //---------------------------------
+      // RENDER CONTENT
+      //---------------------------------
+      document.getElementById("navbar-logo").src = COMPANY_LOGO;
+      document.getElementById("navbar-title").textContent = COMPANY_NAME;
+      document.getElementById("footer-logo").src = COMPANY_LOGO;
+      document.getElementById("footer-title").textContent = COMPANY_NAME;
+
+      // Brand link scrolls smoothly like the nav buttons
+      document.getElementById("navbar-brand").addEventListener("click", (event) => {
+        event.preventDefault();
+        goTo("hero");
+      });
+
+      // Hero
+      document.getElementById("hero-header").innerHTML = HERO_DATA.headlineLines
+        .map((line, i) => `<span class="rise"><span style="--i:${i}">${line}</span></span>`)
+        .join("");
+      document.getElementById("hero-subheader").textContent = HERO_DATA.subHeader;
+      const heroImage = document.getElementById("hero-image");
+      heroImage.src = HERO_DATA.imagePath;
+      heroImage.alt = HERO_DATA.imageAlt;
+
+      // About
+      document.getElementById("about-description").innerHTML = ABOUT_PARAGRAPHS
+        .map((paragraph) => `<p>${paragraph}</p>`)
+        .join("");
+
+      // History timeline
+      document.getElementById("history-timeline").innerHTML = HISTORY
+        .map((item) => `
+          <li class="timeline-item relative pl-8 md:pl-10">
+            <p class="font-display text-2xl text-circuit">${item.date}</p>
+            <p class="mt-2 text-lg text-ivory/80 leading-relaxed">${item.description}</p>
+          </li>
+        `)
+        .join("");
+
+      // Services
+      document.getElementById("services-description").textContent = SERVICES_DESCRIPTION;
+
+      // Products
+      const STATUS_LABELS = { live: "Live", development: "In development" };
+
+      function productImageMarkup(product) {
+        if (!product.image) return productPlaceholderMarkup();
+        const img = `<img src="${product.image}" alt="${product.title} screenshot" loading="lazy" width="800" height="600" onerror="useProductPlaceholder(this)" class="w-full aspect-[4/3] object-cover rounded-sm border border-white/15" />`;
+        return product.link
+          ? `<a href="${product.link}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true" class="block hover:opacity-90 transition-opacity">${img}</a>`
+          : img;
+      }
+
+      function productPlaceholderMarkup() {
+        return `<div class="w-full aspect-[4/3] rounded-sm border border-white/15 bg-navy-800 flex items-center justify-center" role="img" aria-label="Image coming soon"><img src="${COMPANY_LOGO}" alt="" class="w-14 h-14 rounded-sm opacity-40" /></div>`;
+      }
+
+      // Swap a missing product image for the placeholder
+      function useProductPlaceholder(img) {
+        const holder = img.closest("a") || img;
+        holder.outerHTML = productPlaceholderMarkup();
+      }
+
+      document.getElementById("products-list").innerHTML = PRODUCTS.length
+        ? PRODUCTS.map((product) => `
+          <li class="py-8 border-b border-white/15 grid sm:grid-cols-[15rem_1fr] gap-6 sm:gap-8">
+            <div>${productImageMarkup(product)}</div>
+            <div>
+              <span class="inline-flex items-center gap-2 text-sm text-ivory/80">
+                <span class="w-2 h-2 rounded-full ${product.status === "live" ? "bg-circuit" : "bg-steel"}" aria-hidden="true"></span>
+                ${STATUS_LABELS[product.status] || product.status}
+              </span>
+              <h3 class="mt-2 font-display text-2xl md:text-3xl tracking-tight">${product.title}</h3>
+              <p class="mt-3 text-ivory/75 leading-relaxed">${product.description}</p>
+              <ul class="mt-4 flex flex-wrap gap-2">
+                ${product.tags.map((tag) => `<li class="text-xs px-2.5 py-1 border border-white/20 rounded-sm text-ivory/80">${tag}</li>`).join("")}
+              </ul>
+              ${product.link
+                ? `<a href="${product.link}" target="_blank" rel="noopener noreferrer" class="mt-5 inline-block text-sm font-medium underline decoration-circuit decoration-2 underline-offset-4 hover:text-white">Visit ${product.title}</a>`
+                : ""}
+            </div>
+          </li>
+        `).join("")
+        : `<li class="py-8 text-ivory/75 text-justify">Our first product are on the way. Check back soon.</li>`;
+
+      // Contact
+      const contactEmail = document.getElementById("contact-email");
+      contactEmail.href = `mailto:${CONTACT_EMAIL}`;
+      contactEmail.textContent = CONTACT_EMAIL;
+
+      const copyButton = document.getElementById("copy-email");
+      const copyStatus = document.getElementById("copy-status");
+      let copyTimer;
+      copyButton.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(CONTACT_EMAIL);
+          copyStatus.textContent = "Email address copied.";
+        } catch (error) {
+          copyStatus.textContent = "Could not copy. Select the address above and copy it manually.";
+        }
+        clearTimeout(copyTimer);
+        copyTimer = setTimeout(() => (copyStatus.textContent = ""), 3000);
+      });
+
+      // Footer
+      document.getElementById("footer-sections").innerHTML = Object.entries(FOOTER_SECTIONS)
+        .map(([section, links]) => `
+          <div>
+            <h3 class="font-display text-lg">${section}</h3>
+            <ul class="mt-4 space-y-3">
+              ${links.map((link) => {
+                if (link.slideTo) {
+                  return `<li><button type="button" data-slide-to="${link.slideTo}" class="text-sm text-ivory/60 hover:text-circuit transition-colors cursor-pointer text-left">${link.label}</button></li>`;
+                }
+                if (link.href) {
+                  const external = /^https?:/.test(link.href);
+                  return `<li><a href="${link.href}" ${external ? 'target="_blank" rel="noopener noreferrer"' : ""} class="text-sm text-ivory/60 hover:text-circuit transition-colors break-words">${link.label}</a></li>`;
+                }
+                return `<li class="text-sm text-ivory/60">${link.label}</li>`;
+              }).join("")}
+            </ul>
+          </div>
+        `)
+        .join("");
+
+      document.getElementById("copyright").textContent =
+        `© ${new Date().getFullYear()} ${COMPANY_NAME}. All rights reserved.`;
+
+      // Any element with data-slide-to scrolls to that section
+      document.querySelectorAll("[data-slide-to]").forEach((button) => {
+        button.addEventListener("click", () => goTo(button.dataset.slideTo));
+      });
+
+      // Honor a #section in the address bar on first load
+      const initialHash = window.location.hash.slice(1);
+      if (initialHash) requestAnimationFrame(() => slideTo(initialHash));
+      else setActive("hero");
+    </script>
+  </body>
 </html>
